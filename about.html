@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Giftora</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff9f8;
+    color: #444;
+}
+
+/* Navigation Bar */
+.navbar {
+    background: #fff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #d94f83;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #d94f83;
+}
+
+/* About Heading */
+.page-heading {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.page-heading h1 {
+    color: #c94378;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Main About Section */
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 25px 55px;
+}
+
+.about-intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    line-height: 1.9;
+    color: #555;
+    font-size: 16px;
+}
+
+.about-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.about-section img {
+    width: 42%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.about-text {
+    flex: 1;
+    line-height: 1.9;
+    color: #555;
+    text-align: justify;
+}
+
+.about-text h2 {
+    color: #c94378;
+    font-size: 25px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+/* Why Choose Giftora */
+.why-section {
+    margin: 35px 0;
+    text-align: center;
+}
+
+.why-section h2 {
+    color: #c94378;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.about-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.about-box {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    line-height: 1.8;
+}
+
+.about-box h3 {
+    color: #c94378;
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* Footer */
+footer {
+    background: #d94f83;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 750px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .about-section {
+        flex-direction: column;
+    }
+
+    .about-section img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .about-text {
+        text-align: left;
+    }
+
+    .about-boxes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+
+    <a href="index.html" class="logo">Giftora</a>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+</nav>
+
+<!-- About Heading -->
+<section class="page-heading">
+
+    <h1>About Giftora</h1>
+
+    <p>Make Every Moment Special!</p>
+
+</section>
+
+<div class="about-container">
+
+    <!-- Introduction -->
+    <p class="about-intro">
+        Welcome to Giftora – The Gift Store! Giftora is an online
+        gift shopping website designed to help people find
+        beautiful and meaningful gifts for their loved ones.
+        We believe that gifts are more than just products;
+        they are a way to express love, care, happiness and
+        appreciation. Our aim is to make every special occasion
+        memorable through thoughtful gift choices.
+    </p>
+
+    <!-- Who We Are -->
+    <div class="about-section">
+
+        <img src="images/gift_banner.jpg" alt="Giftora Gift Collection">
+
+        <div class="about-text">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                Giftora is a gift store that brings different
+                gift collections together in one place. Our
+                website offers a variety of products including
+                perfumes, accessories, bags, wallets, keychains,
+                customized gifts, flowers and chocolates.
+            </p>
+
+            <p>
+                We want to provide customers with an easy and
+                enjoyable shopping experience where they can
+                explore different categories, view product
+                details and choose gifts according to their
+                needs and special occasions.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Our Mission -->
+    <div class="about-section">
+
+        <div class="about-text">
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to make gift shopping simple,
+                convenient and enjoyable for everyone. We aim
+                to offer a variety of gift options so customers
+                can easily find something special for birthdays,
+                anniversaries, celebrations and other memorable
+                occasions.
+            </p>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                Our vision is to create a trusted and attractive
+                online gift store where people can discover
+                creative gift ideas and make their loved ones
+                feel special.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+
+        <h2>Why Choose Giftora?</h2>
+
+        <div class="about-boxes">
+
+            <div class="about-box">
+                <h3>Wide Variety</h3>
+                <p>
+                    Explore different gift categories including
+                    perfumes, accessories, customized gifts,
+                    flowers and chocolates.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h3>Easy Shopping</h3>
+                <p>
+                    Our simple website design helps customers
+                    browse categories, view products and
+                    select their favorite gifts easily.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h3>Special Moments</h3>
+                <p>
+                    Find thoughtful gift ideas for birthdays,
+                    anniversaries, celebrations and other
+                    important occasions.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Our Promise -->
+    <div class="about-text">
+
+        <h2>Our Promise</h2>
+
+        <p>
+            At Giftora, we believe that even a small gift can
+            bring a big smile. We aim to make every shopping
+            experience pleasant and help people celebrate
+            their relationships with meaningful gifts.
+            Thank you for choosing Giftora!
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Giftora – The Gift Store. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

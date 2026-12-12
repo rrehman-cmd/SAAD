@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Giftora</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff9f8;
+    color: #444;
+}
+
+.navbar {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #d94f83;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #d94f83;
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px;
+    background: #fce4ec;
+    min-height: auto;
+    height: auto;
+    display: block;
+}
+
+.hero h1 {
+    color: #c94378;
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.shop-layout {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.sidebar h2 {
+    color: #c94378;
+}
+
+.category-btn,
+.subcategory-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: #fff3f6;
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.category-btn:hover,
+.category-btn.selected,
+.subcategory-btn:hover,
+.subcategory-btn.selected {
+    background: #d94f83;
+    color: white;
+}
+
+.subcategories {
+    padding-left: 12px;
+}
+
+.subcategory-btn {
+    background: white;
+    border: 1px solid #f2d5e0;
+}
+
+.products-heading {
+    color: #c94378;
+    margin-top: 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+    padding-bottom: 15px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.product-card h3 {
+    color: #c94378;
+    font-size: 16px;
+    margin: 12px;
+}
+
+.product-card p {
+    margin: 8px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.price {
+    color: #d94f83;
+    font-weight: bold;
+    font-size: 16px !important;
+}
+
+.order-btn {
+    display: block;
+    width: calc(100% - 24px);
+    margin: 12px;
+    padding: 11px;
+    background: #d94f83;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.order-btn:hover,
+.confirm-btn:hover {
+    background: #b83267;
+}
+
+/* Product Popup */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 520px;
+    padding: 22px;
+    border-radius: 14px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#previewImage {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    margin-top: 20px;
+}
+
+.modal-content h2 {
+    color: #c94378;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    background: #d94f83;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#orderMessage {
+    color: #27834a;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+footer {
+    background: #d94f83;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 35px;
+}
+
+@media(max-width: 850px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .shop-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 420px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">Giftora</a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Our Shop</h1>
+    <p>Find the perfect gift for every special moment!</p>
+</section>
+
+<div class="shop-layout">
+
+    <aside class="sidebar">
+        <h2>Categories</h2>
+        <div id="sidebar"></div>
+    </aside>
+
+    <main>
+        <h2 class="products-heading" id="productsHeading">
+            Select a Category
+        </h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+</div>
+
+<footer>
+    <p>© 2026 Giftora – The Gift Store. All Rights Reserved.</p>
+</footer>
+
+<!-- PRODUCT DETAILS AND ORDER FORM -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">&times;</button>
+
+        <img id="previewImage" src="" alt="Product">
+
+        <h2 id="previewName"></h2>
+        <p id="previewPrice"></p>
+        <p id="previewDescription"></p>
+
+        <hr>
+
+        <h2>Place Your Order</h2>
+
+        <form id="orderForm">
+
+            <label>Your Name</label>
+            <input type="text" id="customerName"
+                   placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone"
+                   placeholder="Enter phone number" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customerAddress"
+                      placeholder="Enter complete address"
+                      required></textarea>
+
+            <label>Quantity</label>
+            <input type="number" id="orderQuantity"
+                   min="1" value="1" required>
+
+            <p id="orderTotal"></p>
+
+            <button type="submit" class="confirm-btn">
+                Confirm Order
+            </button>
+
+        </form>
+
+        <p id="orderMessage"></p>
+
+    </div>
+</div>
+
+<script>
+
+const categories = [
+
+{
+name:"Perfumes",
+subs:{
+"Female Perfumes":[
+["Elegant Floral Perfume","female perfume 1.jpg",1800,"A beautiful floral fragrance.","A lovely gift choice."],
+["Classic Rose Perfume","female perfume2.jpg",2000,"A soft and pleasant fragrance.","Perfect for special occasions."],
+["Luxury Ladies Perfume","female perfume 3.jpg",2200,"A stylish fragrance.","A thoughtful present."],
+["Sweet Blossom Perfume","female perfume 4.jpg",1900,"A refreshing fragrance.","Lovely for everyday use."]
+],
+"Male Perfumes":[
+["Classic Men Perfume","male perfume1.jpg",2200,"A fresh fragrance.","A great gift option."],
+["Royal Men Perfume","male perfume 2.jpg",2500,"A sophisticated fragrance.","Perfect for occasions."],
+["Sporty Men Perfume","male perfume3.jpg",1800,"A refreshing fragrance.","A practical gift."],
+["Luxury Men Perfume","male perfume4.jpg",2700,"A premium fragrance.","A stylish choice."],
+["Elegant Men Perfume","male perfume5.jpg",2300,"A pleasant fragrance.","A memorable present."]
+]
+}
+},
+
+{
+name:"Accessories",
+subs:{
+"Earrings":[
+["Elegant Earrings","earings 1.jpg",600,"Beautiful stylish earrings.","A lovely accessory."],
+["Fashion Earrings","earings 2.jpg",700,"Trendy earrings.","Easy to pair with outfits."],
+["Classic Earrings","earings 3.jpg",550,"Simple elegant earrings.","Suitable for daily wear."],
+["Pearl Earrings","earing 4.jpg",800,"Pretty pearl-style earrings.","A timeless gift."]
+],
+"Bracelets":[
+["Elegant Bracelet","bracelet 1.jpg",700,"Stylish bracelet.","A thoughtful accessory."],
+["Charm Bracelet","bracelet 2.jpg",850,"Beautiful charm design.","Perfect for gifting."],
+["Classic Bracelet","bracelet 3.jpg",650,"Simple bracelet.","Easy to style."],
+["Fashion Bracelet","bracelet 4.jpg",900,"Trendy bracelet.","A lovely present."]
+],
+"Necklaces":[
+["Elegant Necklace","necklace 1.jpg",900,"Beautiful necklace.","A special accessory."],
+["Pendant Necklace","necklace 2.jpg",1000,"Stylish pendant.","A lovely gift."],
+["Classic Necklace","necklace 3.jpg",850,"Simple necklace.","Easy to wear."],
+["Fashion Necklace","necklace 4.jpg",1100,"Trendy necklace.","A thoughtful present."]
+],
+"Sunglasses":[
+["Classic Sunglasses","sunglasses 1.jpg",1200,"Stylish sunglasses.","A useful gift."],
+["Fashion Sunglasses","sunglasses 2.jpg",1400,"Modern design.","A trendy accessory."],
+["Elegant Sunglasses","sunglasses 3.jpg",1300,"Beautiful sunglasses.","Great for outings."],
+["Trendy Sunglasses","sunglasses 4.jpg",1500,"Fashionable design.","A stylish choice."]
+],
+"Watches":[
+["Classic Watch","watch 1.jpg",1800,"Elegant wristwatch.","A timeless gift."],
+["Fashion Watch","watch 2.jpg",2000,"Stylish watch.","Perfect for occasions."],
+["Luxury Watch","watch 3.jpg",2500,"Beautiful wristwatch.","A memorable present."]
+]
+}
+},
+
+{
+name:"Bags & Wallets",
+subs:{
+"Shoulder Bags":[
+["Elegant Shoulder Bag","shoulderbag1.jpg",2200,"Stylish shoulder bag.","Useful and fashionable."],
+["Classic Shoulder Bag","shoulderbag2.jpg",2400,"Beautiful everyday bag.","A practical gift."],
+["Fashion Shoulder Bag","shoulderbag3.jpg",2600,"Trendy bag design.","Perfect for outings."],
+["Luxury Shoulder Bag","shoulderbag4.jpg",2800,"Elegant bag.","A special present."]
+],
+"Tote Bags":[
+["Classic Tote Bag","totebag 1.jpg",1200,"Spacious tote bag.","Useful for everyday needs."],
+["Fashion Tote Bag","totebag 2.jpg",1400,"Stylish tote bag.","A practical gift."],
+["Elegant Tote Bag","totebag 3.jpg",1500,"Beautiful design.","Easy to carry."],
+["Trendy Tote Bag","totebag 4.jpg",1600,"Modern tote bag.","A lovely present."]
+],
+"Women's Wallets":[
+["Elegant Women's Wallet","womens wallet 1.jpg",900,"Stylish wallet.","A useful accessory."],
+["Classic Women's Wallet","women wallet 2.jpg",1000,"Beautiful wallet.","Perfect for gifting."],
+["Fashion Women's Wallet","women wallet 3.jpg",1100,"Trendy wallet.","Easy to carry."],
+["Luxury Women's Wallet","women wallet 4.jpg",1300,"Elegant wallet.","A thoughtful gift."]
+]
+}
+},
+
+{
+name:"Keychains",
+subs:{
+"Name Keychains":[
+["Personalized Name Keychain","namekeychain1.jpg",350,"Customized name keychain.","A personal gift."],
+["Stylish Name Keychain","namekeychain2.jpg",400,"Beautiful name design.","Made special with a name."],
+["Cute Name Keychain","namekeychain3.jpg",350,"Cute personalized keychain.","A memorable present."],
+["Classic Name Keychain","namekeychain4.jpg",450,"Personalized keychain.","A unique gift."]
+],
+"Couple Keychains":[
+["Matching Couple Keychains","couplekeychains1.jpg",500,"Matching couple design.","A meaningful gift."],
+["Heart Couple Keychains","couplekeychains2.jpg",550,"Cute matching keychains.","A special keepsake."],
+["Cute Couple Keychains","couplekeychains3.jpg",500,"Beautiful matching set.","Perfect for couples."],
+["Love Couple Keychains","couplekeychains4.jpg",600,"Matching keychain set.","A thoughtful present."]
+],
+"Teddy Keychains":[
+["Cute Teddy Keychain","teddykeychain1.jpg",350,"Cute teddy design.","A lovely little gift."],
+["Mini Teddy Keychain","teddykeychain2.jpg",400,"Adorable teddy keychain.","Easy to carry."],
+["Soft Teddy Keychain","teddykeychain3.jpg",450,"Cute design.","Perfect for gifting."],
+["Teddy Keychain","teadykeychain4.jpg",400,"Sweet teddy design.","A charming accessory."]
+]
+}
+},
+
+{
+name:"Customized Gifts",
+subs:{
+"Customized Mugs":[
+["Personalized Photo Mug","customizedmug1.jpg",700,"Customized mug.","Add a personal touch."],
+["Cute Customized Mug","customizedmug2.jpg",750,"Beautiful mug design.","A useful keepsake."],
+["Special Message Mug","customizedmug3.jpg",800,"Personalized message mug.","A thoughtful present."],
+["Photo Customized Mug","customizedmug4.jpg",850,"Customized photo mug.","Make memories special."]
+],
+"Photo Frames":[
+["Elegant Photo Frame","photoframe1.jpg",900,"Beautiful photo frame.","Preserve special memories."],
+["Classic Photo Frame","photoframe2.jpg",1000,"Stylish frame.","A meaningful gift."],
+["Decorative Photo Frame","photoframe3.jpg",1100,"Decorative frame.","Lovely for home decor."],
+["Memory Photo Frame","photoframe4.jpg",1200,"Special memory frame.","A personal keepsake."]
+]
+}
+},
+
+{
+name:"Flowers & Chocolates",
+subs:{
+"Flowers":[
+["Beautiful Flower Bouquet","flowerpic1.jpg",1200,"Beautiful flower arrangement.","A lovely surprise."],
+["Pink Flower Bouquet","flowerpic2.jpg",1400,"Beautiful flower bouquet.","Perfect for celebrations."],
+["Elegant Flower Bouquet","flowerpic3.jpg",1500,"Attractive flower arrangement.","A thoughtful gift."],
+["Special Flower Bouquet","flowerpic4.jpg",1600,"Lovely flower bouquet.","Make moments special."],
+["Classic Flowers","flowers.jpg",1000,"Beautiful flowers.","A cheerful present."]
+],
+"Chocolates":[
+["Chocolate Gift Pack","chocolate1.jpg",800,"Chocolate gift pack.","Sweeten someone's day."],
+["Premium Chocolates","chocolate2.jpg",1000,"Chocolate collection.","A sweet surprise."],
+["Chocolate Box","chocolate3.jpg",1200,"Beautiful chocolate box.","Perfect for celebrations."],
+["Special Chocolate Pack","chocolate4.jpg",1400,"Special chocolate gift.","A lovely treat."]
+]
+}
+}
+
+];
+
+const sidebar = document.getElementById("sidebar");
+const grid = document.getElementById("productsGrid");
+const heading = document.getElementById("productsHeading");
+
+let selectedProduct = null;
+
+function showProducts(categoryName, subName) {
+
+    const category = categories.find(c => c.name === categoryName);
+    const products = category.subs[subName];
+
+    heading.textContent = subName;
+    grid.innerHTML = "";
+
+    products.forEach(product => {
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const img = document.createElement("img");
+        img.src = "images/" + product[1];
+        img.alt = product[0];
+
+        img.onerror = function() {
+            this.alt = "Image not found: " + product[1];
+        };
+
+        img.onclick = () => openProduct(product);
+
+        const title = document.createElement("h3");
+        title.textContent = product[0];
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent = "PKR " + product[2];
+
+        const description = document.createElement("p");
+        description.textContent = product[3];
+
+        const reason = document.createElement("p");
+        reason.textContent = "Why choose it? " + product[4];
+
+        const button = document.createElement("button");
+        button.className = "order-btn";
+        button.textContent = "View Details & Order Now";
+        button.onclick = () => openProduct(product);
+
+        card.append(img, title, price, description, reason, button);
+        grid.appendChild(card);
+
+    });
+}
+
+function openProduct(product) {
+
+    selectedProduct = product;
+
+    document.getElementById("previewImage").src =
+        "images/" + product[1];
+
+    document.getElementById("previewName").textContent =
+        product[0];
+
+    document.getElementById("previewPrice").textContent =
+        "Price: PKR " + product[2];
+
+    document.getElementById("previewDescription").textContent =
+        product[3];
+
+    document.getElementById("orderQuantity").value = 1;
+    document.getElementById("orderMessage").textContent = "";
+
+    document.getElementById("orderForm").style.display = "block";
+    document.getElementById("orderTotal").style.display = "block";
+
+    document.getElementById("productModal").style.display = "flex";
+
+    updateTotal();
+}
+
+function updateTotal() {
+
+    if (!selectedProduct) return;
+
+    let quantity = Number(
+        document.getElementById("orderQuantity").value
+    );
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        quantity = 1;
+    }
+
+    document.getElementById("orderTotal").textContent =
+        "Total: PKR " + (selectedProduct[2] * quantity);
+}
+
+document.getElementById("orderQuantity")
+.addEventListener("input", updateTotal);
+
+document.getElementById("closeModal")
+.addEventListener("click", function() {
+    document.getElementById("productModal").style.display = "none";
+});
+
+document.getElementById("productModal")
+.addEventListener("click", function(e) {
+    if (e.target === this) {
+        this.style.display = "none";
+    }
+});
+
+document.getElementById("orderForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!selectedProduct) return;
+
+    const name = document.getElementById("customerName").value;
+    const phone = document.getElementById("customerPhone").value;
+    const address = document.getElementById("customerAddress").value;
+    const quantity = Number(document.getElementById("orderQuantity").value);
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        alert("Please enter a valid quantity.");
+        return;
+    }
+
+    const total = selectedProduct[2] * quantity;
+
+    document.getElementById("orderMessage").textContent =
+        "Thank you, " + name +
+        "! Your order request has been received. " +
+        "Product: " + selectedProduct[0] +
+        ". Quantity: " + quantity +
+        ". Total: PKR " + total +
+        ". Your details are shown below: " +
+        phone + ", " + address;
+
+    document.getElementById("orderForm").style.display = "none";
+    document.getElementById("orderTotal").style.display = "none";
+
+});
+
+categories.forEach(category => {
+
+    const wrapper = document.createElement("div");
+
+    const mainBtn = document.createElement("button");
+    mainBtn.className = "category-btn";
+    mainBtn.textContent = category.name;
+
+    const subBox = document.createElement("div");
+    subBox.className = "subcategories";
+    subBox.style.display = "none";
+
+    Object.keys(category.subs).forEach(subName => {
+
+        const subBtn = document.createElement("button");
+        subBtn.className = "subcategory-btn";
+        subBtn.textContent = subName;
+
+        subBtn.addEventListener("click", () => {
+
+            document.querySelectorAll(".subcategory-btn")
+            .forEach(btn => btn.classList.remove("selected"));
+
+            subBtn.classList.add("selected");
+
+            showProducts(category.name, subName);
+
+        });
+
+        subBox.appendChild(subBtn);
+
+    });
+
+    mainBtn.addEventListener("click", () => {
+
+        const isOpen = subBox.style.display === "block";
+
+        document.querySelectorAll(".subcategories")
+        .forEach(box => box.style.display = "none");
+
+        document.querySelectorAll(".category-btn")
+        .forEach(btn => btn.classList.remove("selected"));
+
+        if (!isOpen) {
+            subBox.style.display = "block";
+            mainBtn.classList.add("selected");
+        }
+
+    });
+
+    wrapper.append(mainBtn, subBox);
+    sidebar.appendChild(wrapper);
+
+});
+
+</script>
+
+</body>
+</html>
